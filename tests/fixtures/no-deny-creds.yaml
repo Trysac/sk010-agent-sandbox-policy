@@ -1,0 +1,15 @@
+tier: 2
+paths:
+  allow:
+    - ./src
+  deny:
+    - ~/.ssh
+commands:
+  allow:
+    - /usr/bin/git
+network:
+  mode: none
+  allow_domains: []
+limits:
+  timeout_seconds: 120
+  max_output_bytes: 524288

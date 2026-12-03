@@ -1,0 +1,18 @@
+tier: 2
+paths:
+  allow:
+    - ./src
+  deny:
+    - ~/.ssh
+    - ~/.aws
+    - ./.env
+commands:
+  allow:
+    - git
+    - cargo
+network:
+  mode: none
+  allow_domains: []
+limits:
+  timeout_seconds: 120
+  max_output_bytes: 524288

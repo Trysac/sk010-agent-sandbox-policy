@@ -1,0 +1,17 @@
+tier: 4
+paths:
+  allow:
+    - ./src
+  deny:
+    - ~/.ssh
+    - ~/.aws
+    - ./.env
+commands:
+  allow:
+    - /usr/bin/git
+network:
+  mode: open
+  allow_domains: []
+limits:
+  timeout_seconds: 120
+  max_output_bytes: 524288

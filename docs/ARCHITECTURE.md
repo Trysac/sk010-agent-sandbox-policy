@@ -2,30 +2,15 @@
 
 ## Purpose
 
-`trysac-agent-sandbox-policy` is a small, dependency-free Rust library: Design and validate a sandbox policy for an autonomous agent: allowed paths, commands and network by risk tier, with templates and a validator. Decides isolation level; does not build containers
+`agent-sandbox-policy` provides a static analysis tool and library to design and validate sandbox policies for autonomous agents, ensuring isolation boundaries align with defined risk tiers.
 
 ## Shape
 
-```text
-caller code --> crate agent_sandbox_policy (src/lib.rs)
-                    |
-                    +-- pure functions, no I/O, no global mutable state
-                    +-- private modules under src/ (optional)
-```
-
-- **Public API**: every `pub` item reachable from `src/lib.rs`. Private modules and `pub(crate)` items
-  may change without a major version.
-- **Errors**: invalid input returns `Err` with the crate's `Error` enum (`#[non_exhaustive]`, so new
-  variants are not breaking). The library never panics on input, prints or exits.
-- **Side effects**: none. If a feature needs I/O, accept a trait (`std::io::Read` or a small custom
-  one) instead of opening resources, and record the choice in an ADR.
-- **Safety**: `unsafe` code is forbidden by the crate's lints.
+- The crate exposes public validation and formatting functions in `src/lib.rs`.
+- No global mutable state or side effects; the library is pure logic.
+- The CLI (`src/main.rs`) wraps library functions, handling CLI args and I/O.
+- Internal parsing follows strictly bounded limits to prevent resource exhaustion.
 
 ## Quality contract
 
-`scripts/check` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
-
-## Decisions
-
-Architecture decisions are recorded in [decisions/](decisions/) as numbered ADRs.
+`scripts/check` defines gate thresholds, including strict linting (clippy, rustfmt) and test coverage requirements.

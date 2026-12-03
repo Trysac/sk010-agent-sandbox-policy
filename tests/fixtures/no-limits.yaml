@@ -1,0 +1,16 @@
+tier: 2
+paths:
+  allow:
+    - ./src
+  deny:
+    - ~/.ssh
+    - ~/.aws
+    - ./.env
+commands:
+  allow:
+    - /usr/bin/git
+network:
+  mode: none
+  allow_domains: []
+limits:
+  timeout_seconds: 0

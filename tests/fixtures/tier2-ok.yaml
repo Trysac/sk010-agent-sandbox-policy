@@ -1,0 +1,20 @@
+tier: 2
+paths:
+  allow:
+    - ./src
+    - ./tests
+  deny:
+    - ~/.ssh
+    - ~/.aws
+    - ./.env
+commands:
+  allow:
+    - /usr/bin/git
+    - /usr/bin/cargo
+network:
+  mode: allowlist
+  allow_domains:
+    - index.crates.io
+limits:
+  timeout_seconds: 300
+  max_output_bytes: 1048576

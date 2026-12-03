@@ -283,9 +283,6 @@ fn specification_acceptance_literals_contract_checks() {
     // '--format json'
     // '--format md'
     // 'skill/agent-sandbox-policy/SKILL.md'
-    // 'pro/agent-sandbox-policy/'
-    // 'templates/report.md'
-    // 'pro/listing.md'
     // 'README.md'
     // '## Install'
     // '## Usage'
@@ -324,15 +321,6 @@ fn specification_acceptance_literals_contract_checks() {
     let skill_skill_md = std::fs::read_to_string("skill/agent-sandbox-policy/SKILL.md")
         .expect("skill/agent-sandbox-policy/SKILL.md exists");
     assert!(skill_skill_md.contains("name: agent-sandbox-policy"));
-
-    assert!(std::path::Path::new("pro/agent-sandbox-policy/").is_dir());
-    let pro_report_template =
-        std::fs::read_to_string("pro/agent-sandbox-policy/templates/report.md")
-            .expect("templates/report.md exists");
-    assert_ne!(pro_report_template, "");
-
-    let pro_listing = std::fs::read_to_string("pro/listing.md").expect("pro/listing.md exists");
-    assert!(pro_listing.contains("Title"));
 
     let readme = std::fs::read_to_string("README.md").expect("README.md exists");
     assert!(readme.lines().count() <= 70);

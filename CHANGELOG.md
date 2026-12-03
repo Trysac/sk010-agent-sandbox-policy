@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added `agent-sandbox-policy` CLI (`init`, `validate`, `explain`), rules `SK010-R01`..`SK010-R08`, fixtures, documentation, and Lite/Pro agent skill packs.
 - Initial project structure from the factory utility template.

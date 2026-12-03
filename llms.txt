@@ -1,16 +1,10 @@
 # agent-sandbox-policy
 
-> Design and validate a sandbox policy for an autonomous agent: allowed paths, commands and network by risk tier, with templates and a validator. Decides isolation level; does not build containers Rust crate `trysac-agent-sandbox-policy`, library `agent_sandbox_policy`, MIT licensed,
-> Rust >= 1.88 (edition 2024), standard library only.
+Design and validate a sandbox policy for an autonomous agent: allowed paths, commands and network by risk tier, with templates and a validator.
 
 ## Docs
 
-- [README](README.md): problem, install, usage example
-- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
-- [Architecture](docs/ARCHITECTURE.md): shape of the crate and its public API
-- [Testing](docs/TESTING.md): how to run and extend the tests
-
-## Optional
-
-- [Stack](docs/STACK.md): tools used and discarded
-- [Changelog](CHANGELOG.md): release history
+- [README](README.md): Usage and Installation
+- [Security](docs/SECURITY.md): Threat Model
+- [Testing](docs/TESTING.md): Test Coverage
+- [Architecture](docs/ARCHITECTURE.md): Crate Design

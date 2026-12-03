@@ -1,6 +1,6 @@
 ---
 name: agent-sandbox-policy
-description: "Design and validate a sandbox policy for an autonomous agent: allowed paths, commands and network by risk tier, with templates and a validator. Decides isolation level; does not build containers."
+description: "Design and validate a sandbox policy for an autonomous agent: allowed paths, commands and network by risk tier, with templates and a validator. Decides isolation level; does not build containers. Use when letting an agent run unattended or choosing its isolation level."
 ---
 
 # Agent Sandbox Policy (Lite)

@@ -1,6 +1,8 @@
 ---
 name: agent-sandbox-policy
 description: "Design and validate a sandbox policy for an autonomous agent: allowed paths, commands and network by risk tier, with templates and a validator. Decides isolation level; does not build containers. Use when letting an agent run unattended or choosing its isolation level."
+metadata:
+  version: "1.0.0"
 ---
 
 # Agent Sandbox Policy (Lite)
@@ -10,6 +12,14 @@ Use this skill when the user asks:
 - "Design the policy for paths, commands, and network"
 - "Validate my policy.yaml"
 - "I want to run the agent unsupervised, what limits should I set?"
+
+## When NOT to use
+
+- Building or hardening the container image the agent runs in: this skill decides the isolation level; use dockerfile-hardening for the image itself.
+- Tightening allow and deny rules in an existing Claude Code settings file: use agent-config-audit.
+- CI runners where the agent acts through workflows: use agent-ci-hardening for token permissions and untrusted inputs.
+- Enforcing the policy at runtime: the validator checks the policy file; it does not launch a sandbox or block any command itself.
+- Choosing which tools the agent needs before any policy exists: map assets and blast radius with agent-threat-model first.
 
 ## Agent Flow (Lite — Tiers 1 & 2, Rules R01–R03)
 

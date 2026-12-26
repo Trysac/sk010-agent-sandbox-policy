@@ -8,6 +8,18 @@ Design and validate a sandbox policy for an autonomous agent. Validates risk-tie
 cargo install --path .
 ```
 
+## Use it in an agent
+
+The skill is the folder `skill/agent-sandbox-policy/`. Copy it to where your agent looks for skills; for Claude Code:
+
+```sh
+git clone --depth 1 https://github.com/Trysac/sk010-agent-sandbox-policy.git
+mkdir -p ~/.claude/skills
+cp -r sk010-agent-sandbox-policy/skill/agent-sandbox-policy ~/.claude/skills/
+```
+
+Start a new session and ask for the task ("Write a sandbox policy for this coding agent.") or call it by name: `/agent-sandbox-policy`.
+
 ## Usage
 
 ```bash

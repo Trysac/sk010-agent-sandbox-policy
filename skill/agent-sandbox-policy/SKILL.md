@@ -28,7 +28,7 @@ Use this skill when the user asks:
 3. **Customize Paths and Commands**: Adjust `paths.allow` and `commands.allow` with the user while preserving explicit credential denies (`~/.ssh`, `~/.aws`, `./.env`).
 4. **Validate `policy.yaml`**: Run the offline POSIX awk validator script on the user's policy file:
    ```sh
-   sh skill/agent-sandbox-policy/scripts/validate-lite.sh policy.yaml
+   sh scripts/validate-lite.sh policy.yaml
    ```
 5. **Recommend Isolation Boundary**:
    - **Tier 1**: OS user permissions with read-only workspace mount.
@@ -39,7 +39,7 @@ Use this skill when the user asks:
 ## Running the Validator Script
 
 ```sh
-sh skill/agent-sandbox-policy/scripts/validate-lite.sh path/to/policy.yaml
+sh scripts/validate-lite.sh path/to/policy.yaml
 ```
 
 - Prints findings as `file:line: RULE message`.
